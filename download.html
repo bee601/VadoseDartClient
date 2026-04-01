@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vadose & Dart Client — Download</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0e14;
+    --card: #141820;
+    --border: #1e2a38;
+    --accent: #00d296;
+    --accent2: #00a8ff;
+    --text: #e2e8f4;
+    --muted: #6b7a94;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,210,150,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,210,150,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 80px 24px 48px;
+    max-width: 800px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(0,210,150,0.12);
+    border: 1px solid rgba(0,210,150,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .logo {
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .logo .v { color: var(--text); }
+  .logo .amp { color: var(--accent); }
+  .logo .d { color: var(--text); }
+
+  .tagline {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .tagline strong { color: var(--text); }
+
+  /* Download card */
+  .dl-card {
+    position: relative;
+    z-index: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 560px;
+    width: calc(100% - 48px);
+    margin-bottom: 32px;
+    box-shadow: 0 0 40px rgba(0,210,150,0.07);
+  }
+
+  .dl-title {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--accent);
+    color: #061510;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 18px 32px;
+    border-radius: 10px;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+  }
+  .dl-btn:hover {
+    background: #00ffe0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,210,150,0.35);
+  }
+  .dl-btn .icon { font-size: 22px; }
+  .dl-btn .sub { font-size: 11px; font-weight: 400; opacity: 0.7; display: block; margin-top: 2px; }
+
+  .dl-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    justify-content: center;
+  }
+  .dl-meta span { display: flex; align-items: center; gap: 4px; }
+  .dot-green { color: var(--accent); }
+  .dot-blue { color: var(--accent2); }
+
+  /* Steps */
+  .steps {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 800px;
+    width: calc(100% - 48px);
+    margin-bottom: 40px;
+  }
+
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0,210,150,0.12);
+    border: 1px solid rgba(0,210,150,0.3);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .step h3 { font-size: 14px; margin-bottom: 6px; }
+  .step p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .step a { color: var(--accent2); text-decoration: none; }
+  .step a:hover { text-decoration: underline; }
+
+  /* Features */
+  .features {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    max-width: 800px;
+    width: calc(100% - 48px);
+    margin-bottom: 48px;
+  }
+  .feat {
+    background: rgba(20,24,32,0.7);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .feat .emoji { font-size: 20px; margin-bottom: 8px; display: block; }
+  .feat strong { display: block; margin-bottom: 4px; }
+  .feat span { color: var(--muted); font-size: 12px; }
+
+  /* CLI install box */
+  .cli-box {
+    position: relative;
+    z-index: 1;
+    background: #080b10;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    max-width: 700px;
+    width: calc(100% - 48px);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #8fc;
+    overflow-x: auto;
+  }
+  .cli-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .cli-cmd { white-space: nowrap; }
+  .cli-prompt { color: var(--accent); }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 32px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .live { animation: pulse 2s infinite; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">MINECRAFT CLIENT</div>
+  <div class="logo">
+    <span class="v">Vadose</span><span class="amp"> & </span><span class="d">Dart</span>
+  </div>
+  <p class="tagline">
+    Dein eigener Minecraft Launcher.<br>
+    <strong>Modrinth Mods · Forge · Selfhosted Server · Jede Java Version.</strong>
+  </p>
+</div>
+
+<div class="dl-card">
+  <div class="dl-title">// DOWNLOAD</div>
+  <a class="dl-btn" href="https://github.com/DEIN_GITHUB/VadoseDartClient/releases/latest/download/VadoseDartClient.jar"
+     id="dlBtn" download>
+    <span class="icon">⬇</span>
+    <span>
+      VadoseDartClient.jar
+      <span class="sub">Doppelklick zum Starten · ~15 MB</span>
+    </span>
+  </a>
+  <div class="dl-meta">
+    <span><span class="dot-green">●</span> Java 8+ genügt</span>
+    <span><span class="dot-green">●</span> Windows · Linux · macOS</span>
+    <span><span class="dot-blue">●</span> Kein Account nötig</span>
+  </div>
+</div>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <h3>Java installieren</h3>
+    <p>Falls noch nicht da: <a href="https://adoptium.net/de/temurin/releases/?version=21" target="_blank">Java 21 von Adoptium</a> — einmalig, kostenlos.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <h3>JAR herunterladen</h3>
+    <p>Den Button oben klicken. Die Datei <code style="color:#00d296">VadoseDartClient.jar</code> landet im Downloads-Ordner.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <h3>Doppelklick</h3>
+    <p>Einfach draufklicken — der Launcher öffnet sich. Fertig.</p>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feat"><span class="emoji">▶</span><strong>Play</strong><span>Alle MC Versionen, auch Snapshots</span></div>
+  <div class="feat"><span class="emoji">🧩</span><strong>Modrinth Mods</strong><span>Fabric, Forge, NeoForge, Quilt</span></div>
+  <div class="feat"><span class="emoji">🖥</span><strong>Eigener Server</strong><span>Paper Server direkt im Launcher starten</span></div>
+  <div class="feat"><span class="emoji">☕</span><strong>Jede Java Version</strong><span>Erkennt automatisch alle installierten JDKs</span></div>
+</div>
+
+<div class="cli-box">
+  <div class="cli-label">WINDOWS — PowerShell Schnellinstall</div>
+  <div class="cli-cmd"><span class="cli-prompt">PS &gt;</span> irm https://github.com/DEIN_GITHUB/VadoseDartClient/releases/latest/download/VadoseDartClient.jar -OutFile "$env:APPDATA\VadoseDartClient.jar"; Start-Process javaw "-jar $env:APPDATA\VadoseDartClient.jar"</div>
+</div>
+<div class="cli-box">
+  <div class="cli-label">LINUX / macOS — Terminal</div>
+  <div class="cli-cmd"><span class="cli-prompt">$</span> curl -L https://github.com/DEIN_GITHUB/VadoseDartClient/releases/latest/download/VadoseDartClient.jar -o ~/VadoseDartClient.jar && java -jar ~/VadoseDartClient.jar</div>
+</div>
+
+<footer>
+  Vadose &amp; Dart Client · Open Source · <a href="https://github.com/DEIN_GITHUB/VadoseDartClient" style="color:#00d296">GitHub</a>
+</footer>
+
+<script>
+  // Click tracker
+  document.getElementById('dlBtn').addEventListener('click', function() {
+    this.style.background = '#00ffe0';
+    setTimeout(() => this.style.background = '', 300);
+  });
+</script>
+</body>
+</html>
